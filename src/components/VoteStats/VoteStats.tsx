@@ -1,29 +1,33 @@
-import type { VoteType } from "../../types/votes";
-import css from "./Feedback.module.css";
+import type { Votes } from "../../types/votes";
+import css from "./VoteStats.module.css";
 
-interface FeedbackProps {
-  votes: Record<VoteType, number>;
-  total: number;
-  positive: number;
+interface VoteStatsProps {
+  votes: Votes;
+  totalVotes: number;
+  positiveRate: number;
 }
 
-export default function Feedback({ votes, total, positive }: FeedbackProps) {
+export default function VoteStats({
+  votes,
+  totalVotes,
+  positiveRate,
+}: VoteStatsProps) {
   return (
     <div className={css.container}>
       <p className={css.stat}>
-        Good <strong>{votes.good}</strong>
+        Good: <strong>{votes.good}</strong>
       </p>
       <p className={css.stat}>
-        Neutral <strong>{votes.neutral}</strong>
+        Neutral: <strong>{votes.neutral}</strong>
       </p>
       <p className={css.stat}>
-        Bad <strong>{votes.bad}</strong>
+        Bad: <strong>{votes.bad}</strong>
       </p>
       <p className={css.stat}>
-        Total <strong>{total}</strong>
+        Total: <strong>{totalVotes}</strong>
       </p>
       <p className={css.stat}>
-        Positive <strong>{positive}%</strong>
+        Positive: <strong>{positiveRate}%</strong>
       </p>
     </div>
   );

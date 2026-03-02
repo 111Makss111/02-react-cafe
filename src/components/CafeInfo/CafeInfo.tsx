@@ -1,15 +1,12 @@
-import css from "./Description.module.css";
+import css from "./CafeInfo.module.css";
 
-interface DescriptionProps {
-  title: string;
-  text: string;
-}
-
-export default function Description({ title, text }: DescriptionProps) {
+export default function CafeInfo() {
   return (
     <div className={css.container}>
-      <h1 className={css.title}>{title}</h1>
-      <p className={css.description}>{text}</p>
+      <h1 className={css.title}>Sip Happens Café</h1>
+      <p className={css.description}>
+        Please rate our service by selecting one of the options below.
+      </p>
     </div>
   );
 }

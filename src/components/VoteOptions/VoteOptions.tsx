@@ -1,13 +1,17 @@
 import type { VoteType } from "../../types/votes";
-import css from "./Options.module.css";
+import css from "./VoteOptions.module.css";
 
-interface OptionsProps {
+interface VoteOptionsProps {
   onVote: (type: VoteType) => void;
-  total: number;
   onReset: () => void;
+  canReset: boolean;
 }
 
-export default function Options({ onVote, total, onReset }: OptionsProps) {
+export default function VoteOptions({
+  onVote,
+  onReset,
+  canReset,
+}: VoteOptionsProps) {
   return (
     <div className={css.container}>
       <button className={css.button} onClick={() => onVote("good")}>
@@ -20,7 +24,7 @@ export default function Options({ onVote, total, onReset }: OptionsProps) {
         Bad
       </button>
 
-      {total > 0 && (
+      {canReset && (
         <button className={`${css.button} ${css.reset}`} onClick={onReset}>
           Reset
         </button>
